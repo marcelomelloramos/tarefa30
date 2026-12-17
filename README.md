@@ -1,91 +1,129 @@
 
-# Tarefa 26 — Gerenciador de Tarefas
+# Tarefa 30 — Pipeline CI/CD com GitHub Actions
 
 Projeto desenvolvido para a atividade prática do
 curso Full Stack da EBAC.
+
+## Aplicação
+
+Gerenciador de tarefas desenvolvido com Next.js 15,
+React e TypeScript.
+
+O projeto foi reaproveitado da Tarefa 26 e recebeu
+uma pipeline de Integração Contínua e Entrega Contínua.
+
+## Site publicado
+
+https://marcelomelloramos.github.io/tarefa30/
+
+O link estará disponível após a primeira publicação
+bem-sucedida no GitHub Pages.
 
 ## Tecnologias
 
 - Next.js 15
 - React
 - TypeScript
-- App Router
 - Jest
 - React Testing Library
+- ESLint
+- GitHub Actions
+- GitHub Pages
 
 ## Funcionalidades
 
-- Listagem de tarefas carregadas no servidor.
-- Simulação de busca assíncrona de dados.
-- Formulário controlado para adicionar tarefas.
-- Validação de tarefas vazias.
-- Hook personalizado useContadorDeTarefas.
-- Contador atualizado após novas inclusões.
-- Exibição do status das tarefas.
+- Listagem inicial de tarefas.
+- Formulário para adicionar tarefas.
+- Validação de entrada.
+- Contador por hook personalizado.
+- Testes unitários automatizados.
 
-As novas tarefas são armazenadas temporariamente
-no estado da aplicação e não persistem após
-atualizar a página.
-
-## Estrutura
-
-- src/app: páginas e layout.
-- src/components: componentes reutilizáveis.
-- src/data: simulação de dados.
-- src/hooks: hook personalizado.
-- src/tests: testes unitários.
-- src/types: interfaces TypeScript.
+As tarefas adicionadas ficam temporariamente no
+estado do navegador e não são persistidas.
 
 ## Instalação
 
 Execute:
 
-    npm install
+    npm ci
 
-## Executar a aplicação
+## Ambiente de desenvolvimento
 
     npm run dev
 
 Acesse http://localhost:3000
 
-## Executar os testes
+## Executar validações
+
+Lint:
+
+    npm run lint
+
+Testes:
 
     npm test
 
-## Executar testes com cobertura
+Cobertura:
 
     npm run test:coverage
 
-## Compilar para produção
+Compilação:
 
     npm run build
 
-## Testes implementados
+## Pipeline CI/CD
 
-Os testes verificam:
+Arquivo:
 
-- Renderização do formulário NovaTarefa.
-- Validação e submissão de novas tarefas.
-- Limpeza do input após submissão.
-- Quantidade retornada pelo hook.
-- Atualização do contador.
-- Renderização da lista.
-- Integração entre formulário e lista.
-- Renderização do resultado da página inicial.
+    .github/workflows/main.yml
 
-## Arquitetura
+A pipeline é executada automaticamente em:
 
-A página inicial é um Server Component
-assíncrono.
+- Push na branch main.
+- Pull Request direcionado à branch main.
 
-A busca das tarefas ocorre no servidor
-por meio de uma função que retorna uma Promise.
+### Integração Contínua (CI)
 
-O componente PainelTarefas é um Client
-Component responsável pela interação.
+O job de CI executa:
 
-O hook useContadorDeTarefas retorna o
-total de tarefas cadastradas.
+1. Checkout do repositório.
+2. Configuração do Node.js 22.
+3. Instalação com npm ci.
+4. Validação com ESLint.
+5. Testes unitários com Jest.
+6. Compilação com Next.js.
+
+### Entrega Contínua (CD)
+
+Após a aprovação do CI, em pushes na main,
+o job de deploy:
+
+1. Instala as dependências.
+2. Gera a exportação estática do Next.js.
+3. Envia os arquivos da pasta out.
+4. Publica automaticamente no GitHub Pages.
+
+## Segurança
+
+O deploy utiliza o GITHUB_TOKEN temporário
+fornecido automaticamente pelo GitHub Actions.
+
+As permissões são limitadas ao necessário
+para realizar a publicação.
+
+Nenhum token pessoal é incluído no código.
+
+## Resultados anteriores
+
+O projeto original da Tarefa 26 obteve:
+
+- 12 testes aprovados.
+- 5 suítes aprovadas.
+- 100% de cobertura nos arquivos avaliados.
+- Compilação de produção concluída com sucesso.
+
+A execução da pipeline da Tarefa 30 poderá
+ser acompanhada na aba Actions do GitHub.
 
 ## Autor
 
